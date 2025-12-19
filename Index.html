@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heyloo | Women & Home Essentials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-[#FFF7F9] text-gray-800">
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-semibold text-pink-600">Heyloo</h1>
+
+    <nav class="hidden md:flex gap-6 text-sm">
+      <a href="#" class="hover:text-pink-600">Home</a>
+      <a href="#" class="hover:text-pink-600">Beauty</a>
+      <a href="#" class="hover:text-pink-600">Home Essentials</a>
+      <a href="#" class="hover:text-pink-600">About</a>
+      <a href="#" class="hover:text-pink-600">Contact</a>
+    </nav>
+
+    <div class="flex gap-4 text-lg">
+      🔍 🛒
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+<section
+  x-data="{
+    images: ['home1.jpg','home2.jpg','home3.jpg','home4.webp','home5.jpg'],
+    active: 0,
+    startX: 0,
+    interval: null,
+    start() {
+      this.interval = setInterval(() => {
+        this.next()
+      }, 4000)
+    },
+    next() {
+      this.active = (this.active + 1) % this.images.length
+    },
+    prev() {
+      this.active = (this.active - 1 + this.images.length) % this.images.length
+    },
+    swipeStart(e) {
+      this.startX = e.touches[0].clientX
+    },
+    swipeEnd(e) {
+      let endX = e.changedTouches[0].clientX
+      if (this.startX - endX > 50) this.next()
+      if (endX - this.startX > 50) this.prev()
+    }
+  }"
+  x-init="start()"
+  class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center"
+>
+
+  <!-- LEFT CONTENT -->
+  <div>
+    <h2 class="text-4xl md:text-5xl font-semibold leading-tight mb-6">
+      Beautiful Essentials for <br>
+      <span class="text-pink-600">Women & Homes</span>
+    </h2>
+
+    <p class="text-gray-600 mb-8">
+      Five thoughtfully selected essentials designed to bring
+      comfort, care, and ease into every woman’s daily routine.
+    </p>
+
+    <div class="flex gap-4">
+      <button class="bg-pink-600 text-white px-7 py-3 rounded-full hover:bg-pink-700">
+        Shop Women
+      </button>
+      <button class="border border-pink-600 text-pink-600 px-7 py-3 rounded-full hover:bg-pink-50">
+        Home Essentials
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT IMAGE ROTATOR -->
+  <div
+    class="relative h-96 rounded-3xl overflow-hidden"
+    @touchstart="swipeStart($event)"
+    @touchend="swipeEnd($event)"
+  >
+    <template x-for="(img, index) in images" :key="index">
+      <img
+        x-show="active === index"
+        x-transition:enter="transition-opacity duration-700"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity duration-700"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        :src="img"
+        alt="Heyloo essentials"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+    </template>
+
+    <!-- DOT INDICATORS -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+      <template x-for="(dot, i) in images" :key="i">
+        <button
+          @click="active = i"
+          class="w-3 h-3 rounded-full transition"
+          :class="active === i ? 'bg-pink-600' : 'bg-white/60'"
+        ></button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST BAR ================= -->
+<section class="bg-white py-6 shadow-inner">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+    <div>🚚 Free Shipping</div>
+    <div>💳 Cash on Delivery</div>
+    <div>🔁 7-Day Returns</div>
+    <div>💖 Women Trusted</div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <h3 class="text-2xl font-semibold text-center mb-10">Heyloo Favorites</h3>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+  
+  <img
+    src="GlowCare Face Massager.jpg"
+    alt="GlowCare Face Massager"
+    class="max-h-full max-w-full object-contain"
+  />
+
+  <h4 class="font-medium">GlowCare Face Massager</h4>
+  <p class="text-sm text-gray-500">Relax • Refresh • Glow</p>
+  <p class="mt-2 font-semibold text-pink-600">₹1,499</p>
+
+  <button class="mt-4 w-full bg-pink-600 text-white py-2 rounded-full">
+    Add to Cart
+  </button>
+
+</div>
+
+
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+    <h4 class="font-medium">CrampEase Pro</h4>
+        <img
+    src="CrampEase Pro.jpg"
+    alt="CrampEase Pro"
+    class="max-h-full max-w-full object-contain"
+  />
+  <h4 class="font-medium">CrampEase Pro</h4>
+  <p class="text-sm text-gray-500">Comfort for Women</p>
+  <p class="mt-2 font-semibold text-pink-600">₹1,999</p>
+
+  <button class="mt-4 w-full bg-pink-600 text-white py-2 rounded-full">
+    Add to Cart
+  </button>
+
+</div>
+          <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+          <h4 class="font-medium">AutoSpray Cleaning Mop</h4>
+       <img
+    src="AutoSpray Cleaning Mop.webp"
+    alt="CrampEase Pro"
+    class="max-h-full max-w-full object-contain"
+  />
+  <h4 class="font-medium">AutoSpray Cleaning Mop</h4>
+  <p class="text-sm text-gray-500">Effortless Home Care</p>
+  <p class="mt-2 font-semibold text-pink-600">₹1,999</p>
+
+  <button class="mt-4 w-full bg-pink-600 text-white py-2 rounded-full">
+    Add to Cart
+  </button>
+
+</div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="bg-pink-600 text-white py-16 text-center">
+  <h3 class="text-3xl font-semibold mb-4">
+    Care for Your Home. Care for Yourself.
+  </h3>
+  <p class="text-pink-100 mb-6">
+    Everyday essentials made thoughtfully for women.
+  </p>
+  <button class="bg-white text-pink-600 px-8 py-3 rounded-full font-medium">
+    Shop Heyloo
+  </button>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-white py-10">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-6 text-sm">
+    <div>
+      <h4 class="font-semibold mb-2">Heyloo</h4>
+      <p class="text-gray-500">Made with care for women & homes.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-2">Shop</h4>
+      <p>Beauty</p>
+      <p>Home Essentials</p>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-2">Support</h4>
+      <p>Contact</p>
+      <p>Track Order</p>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-2">Legal</h4>
+      <p>Privacy Policy</p>
+      <p>Return Policy</p>
+    </div>
+  </div>
+
+  <p class="text-center text-xs text-gray-400 mt-8">
+    © 2025 Heyloo. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
